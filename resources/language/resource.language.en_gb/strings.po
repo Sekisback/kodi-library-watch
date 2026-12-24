@@ -1,0 +1,34 @@
+# Kodi Media Center language file
+# Addon id: service.library-watch
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en_GB\n"
+
+msgctxt "#32000"
+msgid "General"
+msgstr ""
+
+msgctxt "#32001"
+msgid "Quiet time (seconds)"
+msgstr ""
+
+msgctxt "#32002"
+msgid "Look anyway every (minutes)"
+msgstr ""
+
+msgctxt "#32003"
+msgid "Clean library when files are deleted"
+msgstr ""
+
+msgctxt "#32011"
+msgid "How long nothing may change before the files are compared. Files still being copied are waited for."
+msgstr ""
+
+msgctxt "#32012"
+msgid "The files are compared this often in any case, in case a change went unnoticed."
+msgstr ""
+
+msgctxt "#32013"
+msgid "Never happens right after a disk was plugged in, nor when most files vanish at once."
+msgstr ""

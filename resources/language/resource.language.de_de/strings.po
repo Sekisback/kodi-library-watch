@@ -1,0 +1,34 @@
+# Kodi Media Center language file
+# Addon id: service.library-watch
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: de_DE\n"
+
+msgctxt "#32000"
+msgid "General"
+msgstr "Allgemein"
+
+msgctxt "#32001"
+msgid "Quiet time (seconds)"
+msgstr "Ruhezeit (Sekunden)"
+
+msgctxt "#32002"
+msgid "Look anyway every (minutes)"
+msgstr "Trotzdem nachsehen alle (Minuten)"
+
+msgctxt "#32003"
+msgid "Clean library when files are deleted"
+msgstr "Bibliothek bereinigen, wenn Dateien gelöscht werden"
+
+msgctxt "#32011"
+msgid "How long nothing may change before the files are compared. Files still being copied are waited for."
+msgstr "So lange darf sich nichts ändern, bevor die Dateien verglichen werden. Auf Dateien, die noch kopiert werden, wird gewartet."
+
+msgctxt "#32012"
+msgid "The files are compared this often in any case, in case a change went unnoticed."
+msgstr "So oft werden die Dateien in jedem Fall verglichen, falls eine Änderung unbemerkt blieb."
+
+msgctxt "#32013"
+msgid "Never happens right after a disk was plugged in, nor when most files vanish at once."
+msgstr "Nie direkt nach dem Einstecken einer Platte und nie, wenn die meisten Dateien auf einmal fehlen."
