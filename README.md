@@ -55,8 +55,6 @@ Build the installable zip:
 git archive --format=zip --prefix=service.library-watch/ -o service.library-watch-$(git describe --tags).zip HEAD addon.xml service.py LICENSE README.md resources
 ```
 
-Design notes (German): [docs/superpowers/specs/2026-12-24-library-watch-design.md](docs/superpowers/specs/2026-12-24-library-watch-design.md)
-
 ## Why not Library Refresh
 
 This add-on replaces [Library Refresh](https://github.com/LinogeFly/kodi-library-refresh), which
