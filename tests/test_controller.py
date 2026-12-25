@@ -72,6 +72,19 @@ class ControllerTest(unittest.TestCase):
         self.runFor(SETTLE * 4)
         self.assertEqual(self.kodi.calls, [("scan", self.root)])
 
+    def test_fileBeingCopiedDuringRestartIsScannedOnce(self):
+        self.sut.close()
+        new = os.path.join(self.root, "Neu.mkv")
+        self.write(new)
+        self.sut = Controller(self.kodi, settle=SETTLE, interval=3600, clean=True, cooldown=0)
+        self.sut.start()
+        with open(new, "ab") as f:
+            f.write(b"rest")
+
+        self.runFor(SETTLE * 4)
+
+        self.assertEqual(self.kodi.calls, [("scan", self.root)])
+
     def test_deletedFileIsCleaned(self):
         os.remove(self.old)
 

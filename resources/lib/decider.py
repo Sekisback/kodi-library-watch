@@ -34,10 +34,8 @@ def decide(state: SourceState, files, mount, now: float, settle: float, startup=
 
     if startup or not state.started:
         state.started = True
-        state.baseline = dict(files) if files is not None else None
         state.mount = mount
-        state.candidates.clear()
-        return Result(set(), None)
+        return Result(set(), _record(state, files, now, settle))
 
     if files is None:
         # Missing: forget it, it gets scanned (never cleaned) once it is back
@@ -49,10 +47,8 @@ def decide(state: SourceState, files, mount, now: float, settle: float, startup=
     if state.baseline is None or mount != state.mount:
         # Back again, or mounted anew: things may have changed in the meantime,
         # but missing files may only be missing for now
-        state.baseline = dict(files)
         state.mount = mount
-        state.candidates.clear()
-        return Result({"scan"} if files else set(), None)
+        return Result({"scan"} if files else set(), _record(state, files, now, settle))
 
     actions, vanished = set(), 0
     baseline = state.baseline
@@ -85,6 +81,20 @@ def decide(state: SourceState, files, mount, now: float, settle: float, startup=
             recheckAt = due if recheckAt is None else min(recheckAt, due)
 
     return Result(actions, recheckAt, vanished)
+
+
+def _record(state, files, now, settle) -> Optional[float]:
+    """
+    Takes files as the new baseline, except those still being copied: they count
+    as new once they are finished. Returns when to look at those again.
+    """
+
+    state.candidates.clear()
+    if files is None:
+        state.baseline = None
+        return None
+    state.baseline = {p: s for p, s in files.items() if _isSettled(state, p, s, now, settle)}
+    return now + settle if state.candidates else None
 
 
 def _isSettled(state, path, signature, now, settle) -> bool:

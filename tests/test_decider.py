@@ -24,6 +24,16 @@ class DecideTest(unittest.TestCase):
         self.assertEqual(self.first.actions, set())
         self.assertIsNone(self.first.recheckAt)
 
+    def test_fileStillBeingWrittenAtStartupIsScannedOnceItSettled(self):
+        state = SourceState()
+        first = decide(state, {"/b.mkv": sig(2, NOW - 1)}, "m1", NOW, SETTLE, startup=True)
+        self.assertEqual(first.actions, set())
+        self.assertEqual(first.recheckAt, NOW + SETTLE)
+
+        result = decide(state, {"/b.mkv": sig(5, NOW + 5)}, "m1", NOW + 5 + SETTLE, SETTLE)
+
+        self.assertEqual(result.actions, {"scan"})
+
     def test_unchangedDoesNothing(self):
         result = self.look({"/a.mkv": sig(1)})
 
@@ -121,6 +131,15 @@ class DecideTest(unittest.TestCase):
 
     def test_remountScansButNeverCleans(self):
         result = self.look({"/b.mkv": sig(2)}, mount="m2")
+
+        self.assertEqual(result.actions, {"scan"})
+
+    def test_fileStillBeingWrittenAtRemountIsScannedAgainOnceItSettled(self):
+        first = self.look({"/b.mkv": sig(2, NOW - 1)}, mount="m2")
+        self.assertEqual(first.actions, {"scan"})
+        self.assertEqual(first.recheckAt, NOW + SETTLE)
+
+        result = self.look({"/b.mkv": sig(5, NOW + 5)}, now=NOW + 5 + SETTLE, mount="m2")
 
         self.assertEqual(result.actions, {"scan"})
 
