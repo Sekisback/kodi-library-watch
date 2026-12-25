@@ -40,4 +40,9 @@ class Kodi:
         _rpc("VideoLibrary.Scan", {"directory": path, "showdialogs": False})
 
     def clean(self, path: str):
-        _rpc("VideoLibrary.Clean", {"directory": path, "showdialogs": False, "content": "video"})
+        # Kodi silently ignores the call unless content is the type set on the directory
+        # ("video" if it has none). There is no way to ask for that type, so try them all.
+        for content in ("tvshows", "movies", "musicvideos", "video"):
+            _rpc("VideoLibrary.Clean", {"directory": path, "showdialogs": False, "content": content})
+            if xbmc.getCondVisibility("Library.IsScanningVideo"):  # Also true while cleaning
+                break
